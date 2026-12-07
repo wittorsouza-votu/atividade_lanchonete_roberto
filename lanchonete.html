@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lanchonete</title>
+    <link rel="stylesheet" href="_css/styl .css">
+</head>
+
+<body>
+
+    <script>
+        let precocoxinha = 7;
+        let precosuco = 6;
+        let precopaoqueijo = 4;
+        function calculaSubtotal(preco, quantidade) {
+            return preco * quantidade;
+        }
+        function aplicardesconto(valor, percentual) {
+            return valor - (valor * percentual / 100);
+        }
+        function calculartroco(valorpago, valortotal) {
+            return valorpago - valortotal;
+        }
+
+
+        function mostra(frase){
+            document.write(frase);
+
+            document.write("<br>" + "<br>");
+
+        }
+        let nomecliente = prompt("qual o seu nome?");
+        let qtdcoxinha = prompt(nomecliente + " , quantas coxinhas você quer?");
+        let qtdsuco = prompt(nomecliente + " , quantos sucos você quer ?");
+        let qtdpaoqueijo = prompt(nomecliente + " , quantos pãos de queijo você quer?");
+
+        let totalcoxinha = calculaSubtotal (precocoxinha, qtdcoxinha);
+        let totalsuco = calculaSubtotal (precosuco , qtdsuco);
+        let totalpaoqueijo = calculaSubtotal (precopaoqueijo , qtdpaoqueijo);
+        let total = totalcoxinha + totalsuco + totalpaoqueijo;
+        let totaldesconto = aplicardesconto(total, 20);
+        let valorpago = prompt(nomecliente + " , o total com desconto é R$ " + totaldesconto + " , quanto você quer pagar?");
+        let troco = calculartroco(valorpago, totaldesconto);
+
+        mostra ( "pedido de " + nomecliente);
+        mostra ("coxinhas R$ " + totalcoxinha);
+        mostra ("sucos R$ " + totalsuco);
+        mostra ("precopaoqueijo R$ " + totalpaoqueijo);
+        mostra ("valortotal R$ " + total);
+        mostra ("totaldesconto R$ " + totaldesconto );
+        mostra ("valorpago R$ " + valorpago);
+        mostra ("troco R$ "  + troco);
+
+
+
+
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>
